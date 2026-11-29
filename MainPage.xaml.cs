@@ -4,12 +4,18 @@ namespace ChatPrivado;
 
 public partial class MainPage : ContentPage
 {
-	GerenciadorMensagens gerenciador = new GerenciadorMensagens();
+	GerenciadorConversas gerenciador = new GerenciadorConversas();
+	Conversa conversaAtual = new Conversa("Karina");
 	public MainPage()
 	{
 		InitializeComponent();
 		ReceberMensagem("Olá, como você está?");
-		var historico = gerenciador.ObterMensagens();
+		foreach (var mensagem in conversaAtual.ObterMensagens())
+		{
+			System.Console.WriteLine(mensagem.Texto);
+			AdicionarMensagem(mensagem);
+		}
+		gerenciador.AdicionarConversa(conversaAtual);
 	}
 
 	private void Enviar(object sender, EventArgs e)
@@ -23,7 +29,7 @@ public partial class MainPage : ContentPage
 		}
 
 		var novaMensagem = new Mensagem(mensagem, true, DateTime.Now);
-		gerenciador.AdicionarMensagem(novaMensagem);
+		conversaAtual.AdicionarMensagem(novaMensagem);
 		AdicionarMensagem(novaMensagem);
 
 		Mensagem.Text = "";
@@ -34,8 +40,8 @@ public partial class MainPage : ContentPage
 	private void ReceberMensagem(string mensagem)
 	{
 		var mensagemRecebida = new Mensagem(mensagem, false, DateTime.Now);
-		gerenciador.AdicionarMensagem(mensagemRecebida);
-		AdicionarMensagem(mensagemRecebida);
+		conversaAtual.AdicionarMensagem(mensagemRecebida);
+
 
 	}
 
