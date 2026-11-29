@@ -12,7 +12,6 @@ public partial class MainPage : ContentPage
 		ReceberMensagem("Olá, como você está?");
 		foreach (var mensagem in conversaAtual.ObterMensagens())
 		{
-			System.Console.WriteLine(mensagem.Texto);
 			AdicionarMensagem(mensagem);
 		}
 		gerenciador.AdicionarConversa(conversaAtual);
@@ -41,8 +40,6 @@ public partial class MainPage : ContentPage
 	{
 		var mensagemRecebida = new Mensagem(mensagem, false, DateTime.Now);
 		conversaAtual.AdicionarMensagem(mensagemRecebida);
-
-
 	}
 
 	private void SimularRecebimento(object sender, EventArgs e)
@@ -55,17 +52,6 @@ public partial class MainPage : ContentPage
 		Color cor;
 		LayoutOptions alinhamento;
 		Thickness margem;
-
-		// if (mensagem.EnviadaPorMim)
-		// {
-		// 	cor = Color.FromArgb("#8064D8");
-		// 	alinhamento = LayoutOptions.End;
-		// }
-		// else
-		// {
-		// 	cor = Color.FromArgb("#303746");
-		// 	alinhamento = LayoutOptions.Start;
-		// }
 
 		cor = mensagem.EnviadaPorMim ? Color.FromArgb("#8064D8") : Color.FromArgb("#303746");
 		alinhamento = mensagem.EnviadaPorMim ? LayoutOptions.End : LayoutOptions.Start;
