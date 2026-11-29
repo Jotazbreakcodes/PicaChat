@@ -152,7 +152,7 @@
                 <Button Grid.Column="1"
                         Text="Enviar"
                         Clicked="Enviar"
-                        BackgroundColor="#FF1CD38D"
+                        BackgroundColor="#8064D8"
                         TextColor="White"
                         CornerRadius="12"
                         Padding="20,0"/>
